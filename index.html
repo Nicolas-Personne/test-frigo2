@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frigo</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+    /* Fond vert raccord avec les canettes : dégradé radial + vignettage */
+    body { background: radial-gradient(ellipse 70% 65% at 50% 45%, #8ff05a 0%, #4fc423 35%, #2a8a12 65%, #0f3d06 100%); }
+    body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+                  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.55) 100%); }
+    canvas { display: block; touch-action: none; cursor: default; }
+    canvas.grabbing { cursor: grabbing; }
+    canvas.hover { cursor: pointer; }
+    canvas.can { cursor: grab; }
+    #stats { position: fixed; top: 16px; right: 16px; z-index: 2; font: 12px/1.5 ui-monospace, monospace; color: #333;
+             background: rgba(255,255,255,.7); padding: 8px 12px; border-radius: 8px; white-space: pre; }
+    #hud { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+           padding: 10px 16px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff;
+           font-size: 13px; pointer-events: none; white-space: nowrap; z-index: 2; }
+    #loader { position: fixed; inset: 0; display: grid; place-items: center; color: #fff; z-index: 2; font-size: 14px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="stats">…</div>
+  <div id="loader">Chargement du frigo…</div>
+  <div id="hud">Clic : ouvrir / fermer · Glisser : tourner le frigo · Porte ouverte : attrape et lance les canettes</div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
